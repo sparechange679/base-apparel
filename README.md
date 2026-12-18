@@ -36,6 +36,7 @@ This project recreates the Base Apparel coming soon page as a responsive, access
 
 - Source repository: [github.com/sparechange679/base-apparel](https://github.com/sparechange679/base-apparel)
 - Author portfolio: [3-D Portfolio](https://3-d-portfolio-omega-topaz.vercel.app/)
+- Live preview: [Base Apparel](https://sparechange679.github.io/base-apparel/)
 
 ## My process
 

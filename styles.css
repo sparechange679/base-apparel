@@ -1,0 +1,352 @@
+:root {
+    color-scheme: light;
+    font-family: "Josefin Sans", sans-serif;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    --color-pink: hsl(0, 36%, 70%);
+    --color-red: hsl(0, 93%, 68%);
+    --color-gray: hsl(0, 6%, 24%);
+    --color-gradient-start: hsl(0, 80%, 86%);
+    --color-gradient-end: hsl(0, 74%, 74%);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    color: var(--color-gray);
+    background: linear-gradient(135deg, hsl(0, 0%, 100%), hsl(0, 100%, 98%));
+}
+
+button,
+input {
+    font: inherit;
+}
+
+.page {
+    display: grid;
+    min-height: 100vh;
+    grid-template-columns: minmax(0, 1fr) 42.36%;
+}
+
+.copy-panel {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    padding: 8.25vh 19.88% 0;
+    background: url("./images/bg-pattern-desktop.svg") left top / cover no-repeat;
+}
+
+.brand {
+    display: inline-flex;
+    width: 158px;
+    transition: opacity 160ms ease;
+}
+
+.brand:hover {
+    opacity: 0.72;
+}
+
+.brand:focus-visible {
+    border-radius: 2px;
+    outline: 2px solid var(--color-gray);
+    outline-offset: 5px;
+}
+
+.brand img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.intro {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    padding-bottom: 3.5vh;
+}
+
+h1 {
+    margin: 0 0 30px;
+    font-size: clamp(3.25rem, 4.45vw, 4rem);
+    font-weight: 600;
+    letter-spacing: 0.29em;
+    line-height: 0.95;
+    text-transform: uppercase;
+}
+
+h1 span {
+    display: block;
+}
+
+h1 .title-light {
+    margin-bottom: 8px;
+    color: var(--color-pink);
+    font-weight: 300;
+}
+
+.description {
+    max-width: 445px;
+    margin: 0;
+    color: var(--color-pink);
+    font-size: 1rem;
+    letter-spacing: 0.015em;
+    line-height: 1.75;
+}
+
+.signup-form {
+    width: 100%;
+    max-width: 445px;
+    margin-top: 40px;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+}
+
+.email-field {
+    position: relative;
+    display: flex;
+    height: 56px;
+    align-items: center;
+    border: 1px solid hsl(0 36% 70% / 0.55);
+    border-radius: 999px;
+    transition: border-color 160ms ease;
+}
+
+.email-field:focus-within {
+    border-color: var(--color-pink);
+}
+
+.email-field input {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding: 2px 145px 0 31px;
+    border: 0;
+    outline: 0;
+    border-radius: inherit;
+    color: var(--color-gray);
+    background: transparent;
+    font-size: 0.875rem;
+}
+
+.email-field input::placeholder {
+    color: hsl(0 36% 70% / 0.62);
+    opacity: 1;
+}
+
+.submit-button {
+    position: absolute;
+    top: -1px;
+    right: -1px;
+    display: grid;
+    width: 100px;
+    height: 56px;
+    place-items: center;
+    border: 0;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--color-gradient-start), var(--color-gradient-end));
+    box-shadow: 0 12px 20px hsl(0, 36%, 70%, 0.32);
+    cursor: pointer;
+    transition: background 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.submit-button:hover {
+    background: linear-gradient(135deg, hsl(0, 80%, 91%), hsl(0, 74%, 82%));
+    box-shadow: 0 14px 24px hsl(0, 36%, 70%, 0.45);
+}
+
+.submit-button:active {
+    transform: scale(0.97);
+}
+
+.submit-button:focus-visible {
+    outline: 3px solid var(--color-gray);
+    outline-offset: 3px;
+}
+
+.error-icon {
+    position: absolute;
+    top: 50%;
+    right: 116px;
+    display: none;
+    width: 24px;
+    height: 24px;
+    transform: translateY(-50%);
+}
+
+.email-field.has-error {
+    border: 2px solid var(--color-red);
+}
+
+.email-field.has-error .error-icon {
+    display: block;
+}
+
+.form-message {
+    margin: 9px 0 0 32px;
+    font-size: 0.75rem;
+    line-height: 1.25;
+}
+
+.error-message {
+    color: var(--color-red);
+}
+
+.success-message {
+    color: hsl(145, 45%, 35%);
+}
+
+.hero-image {
+    display: block;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.hero-image img {
+    display: block;
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+    object-position: center;
+}
+
+@media (min-width: 701px) and (max-width: 1100px) {
+    .copy-panel {
+        padding-right: 11%;
+        padding-left: 11%;
+    }
+
+    h1 {
+        font-size: clamp(3rem, 5vw, 3.5rem);
+        letter-spacing: 0.23em;
+    }
+}
+
+@media (max-width: 700px) {
+    body {
+        min-height: 100vh;
+        background: linear-gradient(135deg, hsl(0, 0%, 100%), hsl(0, 100%, 98%));
+    }
+
+    .page {
+        display: flex;
+        min-height: 100vh;
+        flex-direction: column;
+    }
+
+    .copy-panel {
+        display: contents;
+        padding: 0;
+        background: none;
+    }
+
+    .site-header {
+        order: 0;
+        height: 84px;
+        padding: 30px 32px 28px;
+        background: hsl(0, 0%, 100%, 0.7);
+    }
+
+    .brand {
+        width: 100px;
+    }
+
+    .hero-image {
+        order: 1;
+        min-height: 0;
+        height: auto;
+    }
+
+    .hero-image img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 375 / 250;
+        object-fit: cover;
+    }
+
+    .intro {
+        order: 2;
+        flex: 1;
+        padding: 58px 32px 56px;
+        text-align: center;
+    }
+
+    h1 {
+        margin-bottom: 22px;
+        font-size: 2.5rem;
+        letter-spacing: 0.28em;
+        line-height: 1.04;
+    }
+
+    h1 .title-light {
+        margin-bottom: 0;
+    }
+
+    .description {
+        max-width: 390px;
+        margin-inline: auto;
+        font-size: 0.875rem;
+        letter-spacing: 0.01em;
+        line-height: 1.6;
+    }
+
+    .signup-form {
+        max-width: 445px;
+        margin: 36px auto 0;
+        text-align: left;
+    }
+
+    .email-field {
+        height: 48px;
+    }
+
+    .email-field input {
+        padding: 2px 124px 0 23px;
+        font-size: 0.8125rem;
+    }
+
+    .submit-button {
+        width: 64px;
+        height: 48px;
+    }
+
+    .submit-button img {
+        width: 9px;
+        height: 16px;
+    }
+
+    .error-icon {
+        right: 77px;
+        width: 20px;
+        height: 20px;
+    }
+
+    .form-message {
+        margin: 8px 0 0 23px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}

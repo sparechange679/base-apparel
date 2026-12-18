@@ -11,6 +11,10 @@
     --color-gray: hsl(0, 6%, 24%);
     --color-gradient-start: hsl(0, 80%, 86%);
     --color-gradient-end: hsl(0, 74%, 74%);
+    --color-background-start: hsl(0, 0%, 100%);
+    --color-background-end: hsl(0, 100%, 98%);
+    --background-gradient: linear-gradient(135deg, var(--color-background-start), var(--color-background-end));
+    --transition-duration: 160ms;
 }
 
 * {
@@ -20,12 +24,12 @@
 body {
     display: flex;
     position: relative;
-    min-width: 320px;
+    min-width: 20rem;
     min-height: 100vh;
     flex-direction: column;
     margin: 0;
     color: var(--color-gray);
-    background: linear-gradient(135deg, hsl(0, 0%, 100%), hsl(0, 100%, 98%));
+    background: var(--background-gradient);
 }
 
 button,
@@ -34,24 +38,29 @@ input {
 }
 
 .page {
-    display: grid;
-    min-height: calc(100vh - 48px);
+    display: flex;
+    min-height: 100vh;
     flex: 1;
-    grid-template-columns: minmax(0, 1fr) 42.36%;
+    flex-direction: column;
 }
 
 .copy-panel {
-    display: flex;
-    min-width: 0;
-    flex-direction: column;
-    padding: 8.25vh 19.88% 0;
-    background: url("./images/bg-pattern-desktop.svg") left top / cover no-repeat;
+    display: contents;
+    padding: 0;
+    background: none;
+}
+
+.site-header {
+    order: 0;
+    height: 5.25rem;
+    padding: 1.875rem 2rem 1.75rem;
+    background: hsl(0, 0%, 100%, 0.7);
 }
 
 .brand {
     display: inline-flex;
-    width: 158px;
-    transition: opacity 160ms ease;
+    width: 6.25rem;
+    transition: opacity var(--transition-duration) ease;
 }
 
 .brand:hover {
@@ -59,9 +68,9 @@ input {
 }
 
 .brand:focus-visible {
-    border-radius: 2px;
-    outline: 2px solid var(--color-gray);
-    outline-offset: 5px;
+    border-radius: 0.125rem;
+    outline: 0.125rem solid var(--color-gray);
+    outline-offset: 0.3125rem;
 }
 
 .brand img {
@@ -72,18 +81,20 @@ input {
 
 .intro {
     display: flex;
+    order: 2;
     flex: 1;
     flex-direction: column;
     justify-content: center;
-    padding-bottom: 3.5vh;
+    padding: clamp(3rem, 8vh, 3.625rem) clamp(1.5rem, 8.533vw, 2rem) clamp(3rem, 7.88vh, 3.5rem);
+    text-align: center;
 }
 
 h1 {
-    margin: 0 0 30px;
-    font-size: clamp(3.25rem, 4.45vw, 4rem);
+    margin: 0 0 1.375rem;
+    font-size: 2.5rem;
     font-weight: 600;
-    letter-spacing: 0.29em;
-    line-height: 0.95;
+    letter-spacing: 0.28em;
+    line-height: 1.04;
     text-transform: uppercase;
 }
 
@@ -92,30 +103,32 @@ h1 span {
 }
 
 h1 .title-light {
-    margin-bottom: 8px;
+    margin-bottom: 0;
     color: var(--color-pink);
     font-weight: 300;
 }
 
 .description {
-    max-width: 445px;
-    margin: 0;
+    max-width: 24.375rem;
+    margin-block: 0;
+    margin-inline: auto;
     color: var(--color-pink);
-    font-size: 1rem;
-    letter-spacing: 0.015em;
-    line-height: 1.75;
+    font-size: 0.875rem;
+    letter-spacing: 0.01em;
+    line-height: 1.6;
 }
 
 .signup-form {
     width: 100%;
-    max-width: 445px;
-    margin-top: 40px;
+    max-width: 27.8125rem;
+    margin: 2.25rem auto 0;
+    text-align: start;
 }
 
 .visually-hidden {
     position: absolute;
-    width: 1px;
-    height: 1px;
+    width: 0.0625rem;
+    height: 0.0625rem;
     overflow: hidden;
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
@@ -125,11 +138,11 @@ h1 .title-light {
 .email-field {
     position: relative;
     display: flex;
-    height: 56px;
+    height: 3rem;
     align-items: center;
-    border: 1px solid hsl(0 36% 70% / 0.55);
+    border: 0.0625rem solid hsl(0 36% 70% / 0.55);
     border-radius: 999px;
-    transition: border-color 160ms ease;
+    transition: border-color var(--transition-duration) ease;
 }
 
 .email-field:focus-within {
@@ -140,13 +153,14 @@ h1 .title-light {
     width: 100%;
     min-width: 0;
     height: 100%;
-    padding: 2px 145px 0 31px;
+    padding-block: 0.125rem 0;
+    padding-inline: 1.4375rem 7.75rem;
     border: 0;
     outline: 0;
     border-radius: inherit;
     color: var(--color-gray);
     background: transparent;
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
 }
 
 .email-field input::placeholder {
@@ -156,23 +170,23 @@ h1 .title-light {
 
 .submit-button {
     position: absolute;
-    top: -1px;
-    right: -1px;
+    inset-block-start: -0.0625rem;
+    inset-inline-end: -0.0625rem;
     display: grid;
-    width: 100px;
-    height: 56px;
+    width: 4rem;
+    height: 3rem;
     place-items: center;
     border: 0;
     border-radius: 999px;
     background: linear-gradient(135deg, var(--color-gradient-start), var(--color-gradient-end));
-    box-shadow: 0 12px 20px hsl(0, 36%, 70%, 0.32);
+    box-shadow: 0 0.75rem 1.25rem hsl(0, 36%, 70%, 0.32);
     cursor: pointer;
-    transition: background 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+    transition: background var(--transition-duration) ease, box-shadow var(--transition-duration) ease, transform var(--transition-duration) ease;
 }
 
 .submit-button:hover {
     background: linear-gradient(135deg, hsl(0, 80%, 91%), hsl(0, 74%, 82%));
-    box-shadow: 0 14px 24px hsl(0, 36%, 70%, 0.45);
+    box-shadow: 0 0.875rem 1.5rem hsl(0, 36%, 70%, 0.45);
 }
 
 .submit-button:active {
@@ -180,22 +194,27 @@ h1 .title-light {
 }
 
 .submit-button:focus-visible {
-    outline: 3px solid var(--color-gray);
-    outline-offset: 3px;
+    outline: 0.1875rem solid var(--color-gray);
+    outline-offset: 0.1875rem;
+}
+
+.submit-button img {
+    width: 0.5625rem;
+    height: 1rem;
 }
 
 .error-icon {
     position: absolute;
-    top: 50%;
-    right: 116px;
+    inset-block-start: 50%;
+    inset-inline-end: 4.8125rem;
     display: none;
-    width: 24px;
-    height: 24px;
+    width: 1.25rem;
+    height: 1.25rem;
     transform: translateY(-50%);
 }
 
 .email-field.has-error {
-    border: 2px solid var(--color-red);
+    border: 0.125rem solid var(--color-red);
 }
 
 .email-field.has-error .error-icon {
@@ -203,7 +222,8 @@ h1 .title-light {
 }
 
 .form-message {
-    margin: 9px 0 0 32px;
+    margin-block-start: 0.5rem;
+    margin-inline-start: 1.4375rem;
     font-size: 0.75rem;
     line-height: 1.25;
 }
@@ -218,153 +238,33 @@ h1 .title-light {
 
 .hero-image {
     display: block;
-    min-height: 100vh;
+    order: 1;
+    height: auto;
+    min-height: 0;
     overflow: hidden;
 }
 
 .hero-image img {
     display: block;
     width: 100%;
-    height: 100vh;
+    height: auto;
+    aspect-ratio: 375 / 250;
     object-fit: cover;
-    object-position: center;
-}
-
-@media (min-width: 701px) and (max-width: 1100px) {
-    .copy-panel {
-        padding-right: 11%;
-        padding-left: 11%;
-    }
-
-    h1 {
-        font-size: clamp(3rem, 5vw, 3.5rem);
-        letter-spacing: 0.23em;
-    }
-}
-
-@media (max-width: 700px) {
-    body {
-        min-height: 100vh;
-        background: linear-gradient(135deg, hsl(0, 0%, 100%), hsl(0, 100%, 98%));
-    }
-
-    .page {
-        display: flex;
-        min-height: 100vh;
-        flex-direction: column;
-    }
-
-    .copy-panel {
-        display: contents;
-        padding: 0;
-        background: none;
-    }
-
-    .site-header {
-        order: 0;
-        height: 84px;
-        padding: 30px 32px 28px;
-        background: hsl(0, 0%, 100%, 0.7);
-    }
-
-    .brand {
-        width: 100px;
-    }
-
-    .hero-image {
-        order: 1;
-        min-height: 0;
-        height: auto;
-    }
-
-    .hero-image img {
-        width: 100%;
-        height: auto;
-        aspect-ratio: 375 / 250;
-        object-fit: cover;
-    }
-
-    .intro {
-        order: 2;
-        flex: 1;
-        padding: 58px 32px 56px;
-        text-align: center;
-    }
-
-    h1 {
-        margin-bottom: 22px;
-        font-size: 2.5rem;
-        letter-spacing: 0.28em;
-        line-height: 1.04;
-    }
-
-    h1 .title-light {
-        margin-bottom: 0;
-    }
-
-    .description {
-        max-width: 390px;
-        margin-inline: auto;
-        font-size: 0.875rem;
-        letter-spacing: 0.01em;
-        line-height: 1.6;
-    }
-
-    .signup-form {
-        max-width: 445px;
-        margin: 36px auto 0;
-        text-align: left;
-    }
-
-    .email-field {
-        height: 48px;
-    }
-
-    .email-field input {
-        padding: 2px 124px 0 23px;
-        font-size: 0.8125rem;
-    }
-
-    .submit-button {
-        width: 64px;
-        height: 48px;
-    }
-
-    .submit-button img {
-        width: 9px;
-        height: 16px;
-    }
-
-    .error-icon {
-        right: 77px;
-        width: 20px;
-        height: 20px;
-    }
-
-    .form-message {
-        margin: 8px 0 0 23px;
-    }
 }
 
 .site-footer {
     display: flex;
     position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 57.64%;
-    min-height: 48px;
+    inset-block-end: 0;
+    inset-inline-start: 0;
+    width: 100%;
+    min-height: 3rem;
     align-items: center;
     justify-content: center;
-    padding: 12px 24px;
+    padding: 0.75rem 1.5rem;
     font-size: 0.75rem;
     letter-spacing: 0.04em;
     text-align: center;
-}
-
-@media (max-width: 700px) {
-    .site-footer {
-        width: 100%;
-    }
 }
 
 .site-footer a {
@@ -372,7 +272,7 @@ h1 .title-light {
     font-weight: 600;
     text-decoration-color: var(--color-pink);
     text-underline-offset: 0.2em;
-    transition: color 160ms ease;
+    transition: color var(--transition-duration) ease;
 }
 
 .site-footer a:hover {
@@ -380,16 +280,124 @@ h1 .title-light {
 }
 
 .site-footer a:focus-visible {
-    border-radius: 2px;
-    outline: 2px solid var(--color-gray);
-    outline-offset: 4px;
+    border-radius: 0.125rem;
+    outline: 0.125rem solid var(--color-gray);
+    outline-offset: 0.25rem;
+}
+
+@media (min-width: 43.8125rem) {
+    .page {
+        display: grid;
+        min-height: calc(100vh - 3rem);
+        grid-template-columns: minmax(0, 1fr) 42.36%;
+    }
+
+    .copy-panel {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        padding-block-start: min(8.25vh, 7.5rem);
+        padding-inline: 11%;
+        background: url("./images/bg-pattern-desktop.svg") left top / cover no-repeat;
+    }
+
+    .site-header {
+        order: initial;
+        height: auto;
+        padding: 0;
+        background: none;
+    }
+
+    .brand {
+        width: 9.875rem;
+    }
+
+    .intro {
+        padding-block-end: 3.5vh;
+        text-align: start;
+    }
+
+    h1 {
+        margin-block-end: 1.875rem;
+        font-size: clamp(3rem, 5vw, 3.5rem);
+        letter-spacing: 0.23em;
+        line-height: 0.95;
+    }
+
+    h1 .title-light {
+        margin-block-end: 0.5rem;
+    }
+
+    .description {
+        max-width: 27.8125rem;
+        margin: 0;
+        font-size: 1rem;
+        letter-spacing: 0.015em;
+        line-height: 1.75;
+    }
+
+    .signup-form {
+        margin: 2.5rem 0 0;
+    }
+
+    .email-field {
+        height: 3.5rem;
+    }
+
+    .email-field input {
+        padding-inline: 1.9375rem 9.0625rem;
+        font-size: 0.875rem;
+    }
+
+    .submit-button {
+        width: 6.25rem;
+        height: 3.5rem;
+    }
+
+    .submit-button img {
+        width: auto;
+        height: auto;
+    }
+
+    .error-icon {
+        inset-inline-end: 7.25rem;
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+
+    .form-message {
+        margin-block-start: 0.5625rem;
+        margin-inline-start: 2rem;
+    }
+
+    .hero-image {
+        order: initial;
+        min-height: 100vh;
+    }
+
+    .hero-image img {
+        height: 100vh;
+        aspect-ratio: auto;
+    }
+
+    .site-footer {
+        width: 57.64%;
+    }
+}
+
+@media (min-width: 68.8125rem) {
+    .copy-panel {
+        padding-inline: clamp(2rem, 19.88%, 15rem);
+    }
+
+    h1 {
+        font-size: clamp(3.25rem, 4.45vw, 4rem);
+        letter-spacing: 0.29em;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
+    :root {
+        --transition-duration: 0.01ms;
     }
 }
